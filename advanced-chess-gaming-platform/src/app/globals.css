@@ -1,0 +1,117 @@
+@import "tailwindcss";
+
+:root {
+  --bg0: #070a14;
+  --bg1: #0d1226;
+  --gold: #f5c451;
+  --gold2: #ffdf8a;
+  --violet: #8b5cf6;
+  --emerald: #34d399;
+  --sq-light: #f0d9b5;
+  --sq-dark: #b58863;
+}
+
+html,
+body {
+  min-height: 100%;
+  background: var(--bg0);
+  color: #e8ecf8;
+  font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+
+body {
+  background:
+    radial-gradient(1200px 600px at 10% -10%, rgba(139, 92, 246, 0.22), transparent 60%),
+    radial-gradient(900px 500px at 100% 0%, rgba(245, 196, 81, 0.14), transparent 60%),
+    radial-gradient(900px 700px at 50% 120%, rgba(52, 211, 153, 0.1), transparent 60%),
+    linear-gradient(180deg, var(--bg1), var(--bg0));
+  background-attachment: fixed;
+}
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 255, 255, 0.2) transparent;
+}
+
+@utility card {
+    @apply rounded-2xl border border-white/10 bg-white/[0.045] backdrop-blur-md shadow-[0_8px_30px_rgba(0,0,0,0.35)];
+  }
+@utility card-hover {
+    @apply transition duration-200 hover:-translate-y-0.5 hover:border-amber-300/40 hover:bg-white/[0.07];
+  }
+@utility btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-sm font-semibold transition duration-150 active:scale-[0.97] disabled:opacity-40 disabled:pointer-events-none select-none cursor-pointer;
+  }
+@utility btn-gold {
+    @apply btn text-slate-900 bg-gradient-to-b from-amber-200 to-amber-400 shadow-[0_4px_20px_rgba(245,196,81,0.35)] hover:brightness-110;
+  }
+@utility btn-violet {
+    @apply btn text-white bg-gradient-to-b from-violet-400 to-violet-600 shadow-[0_4px_20px_rgba(139,92,246,0.35)] hover:brightness-110;
+  }
+@utility btn-ghost {
+    @apply btn border border-white/15 bg-white/5 text-slate-100 hover:bg-white/10;
+  }
+@utility btn-danger {
+    @apply btn border border-rose-400/30 bg-rose-500/15 text-rose-200 hover:bg-rose-500/25;
+  }
+@utility input {
+    @apply w-full rounded-xl border border-white/15 bg-black/30 px-4 py-2.5 text-sm text-white placeholder:text-slate-500 outline-none transition focus:border-amber-300/60 focus:ring-2 focus:ring-amber-300/20;
+  }
+@utility chip {
+    @apply inline-flex items-center gap-1 rounded-full border border-white/10 bg-white/8 px-2.5 py-0.5 text-xs font-medium text-slate-200;
+  }
+@utility h-title {
+    @apply bg-gradient-to-r from-amber-200 via-amber-300 to-orange-300 bg-clip-text text-transparent font-extrabold tracking-tight;
+  }
+
+/* szachownica */
+.board {
+  container-type: inline-size;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.piece {
+  font-family: "Noto Sans Symbols 2", "Segoe UI Symbol", "DejaVu Sans", "Apple Symbols", serif;
+  line-height: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  font-size: 10.4cqw;
+  cursor: grab;
+}
+.piece.w {
+  color: #fffdf6;
+  -webkit-text-stroke: 1.2px #1b1b22;
+  text-shadow: 0 2px 3px rgba(0, 0, 0, 0.45);
+}
+.piece.b {
+  color: #16161d;
+  -webkit-text-stroke: 0.8px #000;
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.35), 0 2px 3px rgba(0, 0, 0, 0.4);
+}
+.piece-sm {
+  font-family: "Noto Sans Symbols 2", "Segoe UI Symbol", "DejaVu Sans", "Apple Symbols", serif;
+  line-height: 1;
+}
+
+@keyframes floaty {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
+}
+@keyframes pop {
+  0% { transform: scale(0.85); opacity: 0; }
+  100% { transform: scale(1); opacity: 1; }
+}
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+.anim-float { animation: floaty 4s ease-in-out infinite; }
+.anim-pop { animation: pop 0.25s ease-out both; }
+.shimmer {
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.18), transparent);
+  background-size: 200% 100%;
+  animation: shimmer 2.5s linear infinite;
+}
